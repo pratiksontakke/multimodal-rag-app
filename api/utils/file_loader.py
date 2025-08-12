@@ -1,4 +1,3 @@
-# api/utils/file_loader.py
 from langchain_community.document_loaders import (
     Docx2txtLoader,
     UnstructuredHTMLLoader,

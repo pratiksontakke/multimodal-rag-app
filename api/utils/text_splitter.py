@@ -1,4 +1,3 @@
-# api/utils/text_splitter.py
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain.docstore.document import Document
 from typing import List
