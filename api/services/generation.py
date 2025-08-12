@@ -9,7 +9,7 @@ from ..config.settings import settings
 # --- 1. Initialize the LLM ---
 # We use Gemini Pro, integrated via LangChain's wrapper
 llm = ChatGoogleGenerativeAI(
-    model="gemini-1.5-pro",
+    model=settings.GENERATION_MODEL_NAME,
     google_api_key=settings.GEMINI_API_KEY,
     temperature=0.5, # Keep the output factual
 )

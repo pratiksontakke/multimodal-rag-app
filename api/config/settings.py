@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     """
     GEMINI_API_KEY: str
     OPENAI_API_KEY: str
+    EMBEDDING_MODEL_NAME: str = "text-embedding-3-large"
+    GENERATION_MODEL_NAME: str = "gemini-1.5-pro"
 
     # This tells pydantic-settings where to find the .env file
     model_config = SettingsConfigDict(

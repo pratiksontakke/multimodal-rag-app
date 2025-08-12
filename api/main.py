@@ -18,10 +18,12 @@ async def health_check():
 
 @app.get("/settings-check", tags=["Status"])
 async def settings_check():
-    """Endpoint to verify that API keys are loaded (shows only the first few chars)."""
+    """Endpoint to verify that API keys and model names are loaded correctly."""
     return {
         "gemini_key_loaded": f"{settings.GEMINI_API_KEY[:4]}...",
         "openai_key_loaded": f"{settings.OPENAI_API_KEY[:4]}...",
+        "embedding_model": settings.EMBEDDING_MODEL_NAME,
+        "generation_model": settings.GENERATION_MODEL_NAME,
     }
 
 @app.get("/", include_in_schema=False)  # hide from OpenAPI docs
