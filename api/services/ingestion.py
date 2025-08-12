@@ -1,43 +1,34 @@
 # api/services/ingestion.py
 from ..utils.file_loader import load_document
-from ..utils.text_splitter import chunk_documents # <-- Import the new function
-from typing import List
+from ..utils.text_splitter import chunk_documents
 from ..vectorstore.store import add_documents_to_store 
 
 def ingest_file(file_path: str) -> dict:
     """
-    Processes a single uploaded file.
-
-    1. Loads the document using the appropriate file loader.
-    2. Chunks the document into smaller, manageable pieces.
-    3. (Future) Embeds the chunks.
-    4. (Future) Stores the embeddings in the vector store.
-
-    Args:
-        file_path (str): The temporary path of the uploaded file.
-
-    Returns:
-        dict: A result dictionary containing metadata and the processed chunks.
-"""
+    Processes a single uploaded file, chunks it, embeds it, and stores it.
+    """
     try:
+        # Step 1: Load
+        print("Loading document...")
         documents = load_document(file_path)
         if not documents:
             return {"status": "error", "message": "Could not load any content from the document."}
 
+        # Step 2: Chunk
+        print("Chunking document...")
         chunked_docs = chunk_documents(documents)
         
-        chunked_texts = [doc.page_content for doc in chunked_docs]
-        
-        print("Adding chunks to vector store...")
+        # Step 3: Embed and Store
         add_documents_to_store(chunked_docs)
 
+        # --- V-V-V THIS IS THE FIX V-V-V ---
+        # Return a simple, clean confirmation message.
         return {
             "status": "success",
             "filename": file_path.rsplit("/", 1)[-1],
-            "document_count": len(documents),
-            "chunk_count": len(chunked_docs),
-            "chunks": chunked_texts
+            "message": f"Successfully ingested and embedded {len(chunked_docs)} chunks."
         }
+        # --- A-A-A-A-A-A-A-A-A-A-A-A-A-A-A-A ---
 
     except ValueError as e:
         return {"status": "error", "message": str(e)}

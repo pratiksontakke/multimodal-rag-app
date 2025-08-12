@@ -1,13 +1,21 @@
+# Core Web Framework
 fastapi
 uvicorn[standard]
 python-dotenv
 pydantic>=2.0
 pydantic-settings>=2.0
-langchain
-langchain_community
-pypdf
-python-docx
-unstructured[docx,pdf]
+
+# LangChain Core & Components
+langchain-core
+langchain-community
 langchain-openai
-chromadb
 langchain-google-genai
+langchain-text-splitters
+
+# Vector Store
+chromadb
+
+# Document Loaders & Parsers
+PyMuPDF
+python-docx
+unstructured[docx,pdf,pptx,html,xlsx]

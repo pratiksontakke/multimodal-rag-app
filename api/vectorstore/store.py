@@ -25,7 +25,7 @@ def add_documents_to_store(documents: List[Document]):
 
     texts = [doc.page_content for doc in documents]
     metadatas = [doc.metadata for doc in documents]
-    ids = [str(uuid.uuid4()) for _ in texts]
+    ids = [str(uuid.uuid4()) for _ in documents]
     
     # --- KEY CHANGE HERE ---
     # Use the standardized 'embed_documents' method from our LangChain wrapper
