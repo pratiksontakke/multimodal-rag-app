@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic>=2.0
+pydantic-settings>=2.0
+langchain
+langchain_community
+pypdf
+python-docx
+unstructured[docx,pdf]
+langchain-openai
+chromadb
+langchain-google-genai
